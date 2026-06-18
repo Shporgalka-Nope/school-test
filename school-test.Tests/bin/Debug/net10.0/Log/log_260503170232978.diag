@@ -1,0 +1,26 @@
+2026-05-03T17:02:32.9916885+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 1.9.1+cb5afc3bb9bb01ebd75b57f89e8358b914ee2a49
+2026-05-03T17:02:33.0067708+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-05-03T17:02:33.0082019+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-05-03T17:02:33.0082109+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 17:02:32.955
+2026-05-03T17:02:33.0083599+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 13652
+2026-05-03T17:02:33.0084084+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 10.0.5
+2026-05-03T17:02:33.0084327+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.5\System.Private.CoreLib.dll
+2026-05-03T17:02:33.0084476+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-05-03T17:02:33.0085910+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: C:\Users\artre\source\repos\school-test\school-test.Tests\bin\Debug\net10.0\school-test.Tests.dll
+2026-05-03T17:02:33.0088653+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory C:\Users\artre\source\repos\school-test\school-test.Tests\bin\Debug\net10.0\Log --results-directory C:\Users\artre\source\repos\school-test\TestResults --client-port 50712'
+2026-05-03T17:02:33.0105006+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-05-03T17:02:33.0473921+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-05-03T17:02:33.0695756+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable: 
+2026-05-03T17:02:33.4640428+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: '30ea7c6e-dd24-4152-a360-1387158cd41d' Version: '3.2.2' DisplayName: 'xUnit.net v3 Microsoft.Testing.Platform test framework' Description: 'xUnit.net v3 Microsoft.Testing.Platform test framework'
+2026-05-03T17:02:33.4820595+00:00 xUnit.net INFORMATION xUnit.net v3 In-Process Runner v3.2.2+728c1dce01 (64-bit .NET 10.0.5)
+2026-05-03T17:02:33.5583462+00:00 xUnit.net INFORMATION   Discovering: school-test.Tests
+2026-05-03T17:02:33.6222744+00:00 xUnit.net INFORMATION   Discovered:  school-test.Tests
+2026-05-03T17:02:33.6646590+00:00 xUnit.net INFORMATION   Starting:    school-test.Tests
+2026-05-03T17:02:35.2999887+00:00 xUnit.net ERROR     school_test.Tests.AuthenticationControllerTests.ReturnsJSONWhenUserExists [FAIL]
+2026-05-03T17:02:35.3012595+00:00 xUnit.net INFORMATION       System.NullReferenceException : Object reference not set to an instance of an object.
+2026-05-03T17:02:35.3024979+00:00 xUnit.net INFORMATION       Stack Trace:
+2026-05-03T17:02:35.3042734+00:00 xUnit.net INFORMATION         C:\Users\artre\source\repos\school-test\school-test.Tests\AuthenticationControllerTests.cs(47,0): at school_test.Tests.AuthenticationControllerTests.ReturnsJSONWhenUserExists()
+2026-05-03T17:02:35.3043140+00:00 xUnit.net INFORMATION         --- End of stack trace from previous location ---
+2026-05-03T17:02:35.3408522+00:00 xUnit.net INFORMATION   Finished:    school-test.Tests (ID = 'eb20b969f8085b3a2a463d7713a8c792bfb4fb7b97ee7c5320c95ed6b1786d83')
+2026-05-03T17:02:35.3530289+00:00 xUnit.net INFORMATION === TEST EXECUTION SUMMARY ===
+2026-05-03T17:02:35.3620857+00:00 xUnit.net INFORMATION    school-test.Tests  Total: 1, Errors: 0, Failed: 1, Skipped: 0, Not Run: 0, Time: 1,682s

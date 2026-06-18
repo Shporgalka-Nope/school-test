@@ -1,0 +1,405 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>school-test</name>
+    </assembly>
+    <members>
+        <member name="M:school_test.Controllers.AuthenticationController.Post(school_test.Data.DTO.AuthenticationDTO.AuthenticationDTO)">
+            <summary>
+            Validates login credentials (email and password). 
+            On success, returns user data and an Access Token, while setting a Refresh Token in an HttpOnly cookie.
+            </summary>
+            <remarks>
+            Sample request:
+            
+                POST /Authentication/LoginWithPassword
+                {
+                    "Email": "exampleEmail@mail.com",
+                    "Password": "examplePassword"
+                }
+                
+            </remarks>
+            <param name="authenticationDTO">User credentials object</param>
+            <returns>User data and an Access Token</returns>
+            <response code="200">Successful login; Refresh and Access tokens generated</response>
+            <response code="400">Login failed due to invalid credentials or user lockout</response>
+        </member>
+        <member name="M:school_test.Controllers.EmailController.Get(System.String)">
+            <summary>
+            Generates and responds with email verification token
+            </summary>
+            <remarks>
+            Sample request:
+            
+                Get /Email/SendEmailVerificationLetter?userEmail=someEmail@mail.com
+            
+            </remarks>
+            <param name="userEmail">user email as a string</param>
+            <returns>Email verification token</returns>
+            <response code="404">User with this email doesnt exist</response>
+        </member>
+        <member name="T:school_test.Data.Claims.UserActionsClaims">
+            <summary>
+            Набор прав для действий с аккаунтами пользователей
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Claims.UserActionsClaims.ClaimType">
+            <summary>
+            Type value for user actions claim. Obtaining any of these allows to access user list page
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Claims.UserActionsClaims.CanCreateUser">
+            <summary>
+            Access to create new user accounts
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Claims.UserActionsClaims.CanEditUser">
+            <summary>
+            Access to edit existing user accounts
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Claims.UserActionsClaims.CanDeleteUser">
+            <summary>
+            Access to delete (permanently) exsisting user accounts
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Claims.UserActionsClaims.CanBanUser">
+            <summary>
+            Access to ban existing user accounts without permanently deleting them
+            </summary>
+        </member>
+        <member name="T:school_test.Data.Consts.ResponseFailureConst">
+            <summary>
+            Constants representing request failure reasons
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Consts.ResponseFailureConst.UserCredsAreInvalid">
+            <summary>
+            String representation of invalid user credentials error
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Consts.ResponseFailureConst.TokenInvalid">
+            <summary>
+            String representation of invalid token error
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Consts.ResponseFailureConst.UserLockedOut">
+            <summary>
+            String representation of locked out user error
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Consts.ResponseFailureConst.UserNotFoundByEmail">
+            <summary>
+            String representation of search by email failure
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Consts.ResponseFailureConst.EmailConfirmed">
+            <summary>
+            String representation of email verification failure
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Consts.ResponseFailureConst.EmailNotConfirmed">
+            <summary>
+            String representation of email verification requirement
+            </summary>
+        </member>
+        <member name="T:school_test.Data.DTO.AuthenticationDTO.AuthenticationDTO">
+            <summary>
+            User authentication data
+            </summary>
+        </member>
+        <member name="P:school_test.Data.DTO.AuthenticationDTO.AuthenticationDTO.Email">
+            <summary>
+            User email
+            </summary>
+            <example>example@mail.com</example>
+        </member>
+        <member name="P:school_test.Data.DTO.AuthenticationDTO.AuthenticationDTO.Password">
+            <summary>
+            User password
+            </summary>
+            /// <example>very$hard#password1_3</example>
+        </member>
+        <member name="P:school_test.Data.DTO.AuthenticationDTO.AuthenticationDTO.IsPersistent">
+            <summary>
+            boolean value to keep user signed in for longer period
+            </summary>
+        </member>
+        <member name="T:school_test.Data.DTO.AuthenticationDTO.UserInfoDTO">
+            <summary>
+            Basic information about the user.
+            </summary>
+        </member>
+        <member name="P:school_test.Data.DTO.AuthenticationDTO.UserInfoDTO.Username">
+            <summary>
+            The full name of the user.
+            </summary>
+            <example>Александра Юлия Дмитриевна</example>
+        </member>
+        <member name="P:school_test.Data.DTO.AuthenticationDTO.UserInfoDTO.Email">
+            <summary>
+            The email address of the user.
+            </summary>
+            <example>examplemail@mail.com</example>
+        </member>
+        <member name="P:school_test.Data.DTO.AuthenticationDTO.UserInfoDTO.Token">
+            <summary>
+            The access token for the user.
+            </summary>
+        </member>
+        <member name="P:school_test.Data.DTO.AuthenticationDTO.UserInfoDTO.Role">
+            <summary>
+            The access level (role) of the user.
+            </summary>
+            <example>Admin</example>
+        </member>
+        <member name="M:school_test.Data.DTO.AuthenticationDTO.UserInfoDTO.#ctor(school_test.Models.ApplicationUser,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the UserInfoDTO class.
+            </summary>
+            <param name="user">The Identity User containing core account data.</param>
+            <param name="token">The access token for the user.</param>
+            <param name="role">The string value with the user's role name.</param>
+        </member>
+        <member name="P:school_test.Data.DTO.DisciplinesDTO.Disciplines">
+            <summary>
+            List of disciplines available to the user
+            </summary>
+        </member>
+        <member name="P:school_test.Data.DTO.TestsDTO.Tests">
+            <summary>
+            List of tests
+            </summary>
+        </member>
+        <member name="T:school_test.Data.ReturnValues.GenerateTokenResult">
+            <summary>
+            Object containing Access-token and user claims
+            </summary>
+        </member>
+        <member name="P:school_test.Data.ReturnValues.GenerateTokenResult.AccessToken">
+            <summary>
+            Access-token as a string value
+            </summary>
+        </member>
+        <member name="P:school_test.Data.ReturnValues.GenerateTokenResult.Claims">
+            <summary>
+            List of user claims
+            </summary>
+        </member>
+        <member name="T:school_test.Data.ReturnValues.ValidationResult`1">
+            <summary>
+            Authentication validation error class
+            </summary>
+        </member>
+        <member name="P:school_test.Data.ReturnValues.ValidationResult`1.IsSuccess">
+            <summary>
+            Represenation of validation result
+            </summary>
+        </member>
+        <member name="P:school_test.Data.ReturnValues.ValidationResult`1.ErrorMessage">
+            <summary>
+            Error message to display
+            </summary>
+        </member>
+        <member name="P:school_test.Data.ReturnValues.ValidationResult`1.StatusCode">
+            <summary>
+            Statuscode for Http response
+            </summary>
+        </member>
+        <member name="M:school_test.Data.ReturnValues.ValidationResult`1.Success(`0)">
+            <summary>
+            Creates a success validation result object
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:school_test.Data.ReturnValues.ValidationResult`1.Failed(System.String,System.Int32)">
+            <summary>
+            Creates a failed validation result object
+            </summary>
+            <param name="errorMessage">Message with information about error</param>
+            <param name="statusCode">Http statuscode</param>
+            <returns></returns>
+        </member>
+        <member name="T:school_test.Data.Tokens.RefreshToken">
+            <summary>
+            Class representing a Refresh-Token
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Tokens.RefreshToken._token">
+            <summary>
+            Token string value
+            </summary>
+        </member>
+        <member name="F:school_test.Data.Tokens.RefreshToken._expires">
+            <summary>
+            Expiration date of the token
+            </summary>
+        </member>
+        <member name="M:school_test.Data.Tokens.RefreshToken.#ctor(System.String)">
+            <summary>
+            Constructor for Refresh-Token
+            </summary>
+            <param name="token">string value of the refresh-token</param>
+            <param name="isPersistent">if true, will add 30 days untill token expires, otherwise will add 7</param>
+        </member>
+        <member name="M:school_test.Data.Tokens.RefreshToken.ToString">
+            <summary>
+            Returns token and expiration date combined via : symbol
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:school_test.Migrations.AnswerSchema">
+            <inheritdoc />
+        </member>
+        <member name="M:school_test.Migrations.AnswerSchema.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:school_test.Migrations.AnswerSchema.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:school_test.Migrations.AnswerSchema.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:school_test.Services.Authorization.IAuthService">
+            <summary>
+            Authentication service interface
+            </summary>
+        </member>
+        <member name="M:school_test.Services.Authorization.IAuthService.ValidateLoginDataAsync(System.String,System.String)">
+            <summary>
+            Validates given user data
+            </summary>
+            <param name="email">Login email</param>
+            <param name="password">Login password</param>
+            <returns>Returns found user if credentials passed all the checks</returns>
+        </member>
+        <member name="M:school_test.Services.Authorization.IAuthService.GenerateTokensAsync(school_test.Models.ApplicationUser,Microsoft.AspNetCore.Http.HttpResponse)">
+            <summary>
+            Generates Access and Refresh Tokens, sets Refresh-Token in Secure HttpOnly Cookies
+            </summary>
+            <param name="user">User object</param>
+            <param name="isPersistent">If true, will set older exp data for Refresh-token</param>
+            <param name="httpResponse">HttpResponse object to write cookies in</param>
+            <returns>User information object</returns>
+        </member>
+        <member name="T:school_test.Services.Email.IEmailService">
+            <summary>
+            Service responsible for email actions handling
+            </summary>
+        </member>
+        <member name="M:school_test.Services.Email.IEmailService.SendEmailVerification(System.String,System.String)">
+            <summary>
+            Sends email verification letter to given address and token
+            </summary>
+            <param name="receiverEmail">email address of reviever</param>
+            <param name="token">email verification token</param>
+            <returns></returns>
+        </member>
+        <member name="M:school_test.Services.Email.IEmailService.ValidateUser(System.String)">
+            <summary>
+            Check whether the email and corresponding user are valid for verification
+            </summary>
+            <param name="userEmail">user email string</param>
+            <returns>Returns task containing user or failure information</returns>
+        </member>
+        <member name="T:school_test.Services.Templates.ITemplatesService">
+            <summary>
+            Creates templates out of .html files in the templates directory
+            </summary>
+        </member>
+        <member name="M:school_test.Services.Templates.ITemplatesService.GetEmailTemplateAsync(System.String,System.String,System.String)">
+            <summary>
+            Creates an email letter with given information
+            </summary>
+            <param name="emailSubject">Email subject that will be in the subject field and in the title of the email</param>
+            <param name="body">Body text of the letter</param>
+            <param name="link">Link to the resource of action</param>
+            <returns>Task with string value representnig the rendered template</returns>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+        </member>
+        <member name="T:school_test.Services.Token.ITokenService">
+            <summary>
+            Service to work with authentication tokens
+            </summary>
+        </member>
+        <member name="M:school_test.Services.Token.ITokenService.CreateNewRefreshToken(school_test.Models.ApplicationUser)">
+            <summary>
+            Creates a refresh-token out of random Guid value and writes it to the AspNetUserTokens
+            </summary>
+            <param name="user">User class</param>
+            <returns>Refresh-Token as a string value</returns>
+        </member>
+        <member name="M:school_test.Services.Token.ITokenService.CreateNewJwtSecurityTokenAsync(school_test.Models.ApplicationUser)">
+            <summary>
+            Creates a new Access-Token using user claims
+            </summary>
+            <param name="user">User object</param>
+            <returns>Returns a task object with string representation of JWT access-token</returns>
+        </member>
+        <member name="M:school_test.Services.Token.ITokenService.ValidateEmailVerificationTokenAsync(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="userEmail"></param>
+            <param name="encodedToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:school_test.Services.Token.TokenService.ValidateRefreshTokenAsync(System.String,school_test.Models.ApplicationUser)">
+            <summary>
+            Checks if the given refresh-token is valid via checking its exp date and current user's refresh-token
+            </summary>
+            <param name="stringRefreshToken">Refresh-token to check</param>
+            <param name="user">User who has the token</param>
+            <returns>Returns validationresult object with bool value, true if passed all the checks otherwise false</returns>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>

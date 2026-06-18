@@ -1,0 +1,44 @@
+## Среды разработки (IDE) и редакторы
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Результаты сборки (Компиляция)
+[Bb]in/
+[Oo]bj/
+[Ex]e/
+[Dd]ll/
+
+## Специфичные файлы .NET Core
+*.userprefs
+*.pidb
+*.version
+node_modules/
+
+## Файлы конфигурации и секреты (ВАЖНО для безопасности)
+appsettings.Development.json
+appsettings.Local.json
+*.secrets.json
+.env
+.env.*
+!.env.example
+
+## Локальные папки публикации (Publish)
+[Pp]ublish/
+*.pubxml
+*.pubxml.user
+
+## Логи и отчеты тестов
+*.log
+*.trx
+TestResults/
+BenchmarkDotNet.Artifacts/
+
+## Файлы операционных систем
+Thumbs.db
+Desktop.ini
+.DS_Store

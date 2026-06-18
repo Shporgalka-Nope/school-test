@@ -1,0 +1,28 @@
+2026-05-03T13:34:23.7505686+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 1.9.1+cb5afc3bb9bb01ebd75b57f89e8358b914ee2a49
+2026-05-03T13:34:23.7660176+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-05-03T13:34:23.7674805+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-05-03T13:34:23.7674886+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 13:34:23.709
+2026-05-03T13:34:23.7676292+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 31568
+2026-05-03T13:34:23.7676743+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 10.0.5
+2026-05-03T13:34:23.7676993+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.5\System.Private.CoreLib.dll
+2026-05-03T13:34:23.7677118+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-05-03T13:34:23.7678667+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: C:\Users\artre\source\repos\school-test\school-test.Tests\bin\Debug\net10.0\school-test.Tests.dll
+2026-05-03T13:34:23.7681450+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory C:\Users\artre\source\repos\school-test\school-test.Tests\bin\Debug\net10.0\Log --results-directory C:\Users\artre\source\repos\school-test\TestResults --client-port 52928'
+2026-05-03T13:34:23.7697309+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-05-03T13:34:23.8045045+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-05-03T13:34:23.8299186+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable: 
+2026-05-03T13:34:24.3156826+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: '30ea7c6e-dd24-4152-a360-1387158cd41d' Version: '3.2.2' DisplayName: 'xUnit.net v3 Microsoft.Testing.Platform test framework' Description: 'xUnit.net v3 Microsoft.Testing.Platform test framework'
+2026-05-03T13:34:24.3341109+00:00 xUnit.net INFORMATION xUnit.net v3 In-Process Runner v3.2.2+728c1dce01 (64-bit .NET 10.0.5)
+2026-05-03T13:34:24.4180983+00:00 xUnit.net INFORMATION   Discovering: school-test.Tests
+2026-05-03T13:34:24.4818787+00:00 xUnit.net INFORMATION   Discovered:  school-test.Tests
+2026-05-03T13:34:24.5216104+00:00 xUnit.net INFORMATION   Starting:    school-test.Tests
+2026-05-03T13:34:25.0316698+00:00 xUnit.net ERROR     school_test.Tests.AuthenticationControllerTests.ReturnsJSONWhenUserExists [FAIL]
+2026-05-03T13:34:25.0331401+00:00 xUnit.net INFORMATION       Assert.IsType() Failure: Value is not the exact type
+2026-05-03T13:34:25.0331644+00:00 xUnit.net INFORMATION       Expected: typeof(Microsoft.AspNetCore.Mvc.OkObjectResult)
+2026-05-03T13:34:25.0331663+00:00 xUnit.net INFORMATION       Actual:   typeof(Microsoft.AspNetCore.Mvc.ObjectResult)
+2026-05-03T13:34:25.0338702+00:00 xUnit.net INFORMATION       Stack Trace:
+2026-05-03T13:34:25.0351624+00:00 xUnit.net INFORMATION         C:\Users\artre\source\repos\school-test\school-test.Tests\AuthenticationControllerTests.cs(37,0): at school_test.Tests.AuthenticationControllerTests.ReturnsJSONWhenUserExists()
+2026-05-03T13:34:25.0351915+00:00 xUnit.net INFORMATION         --- End of stack trace from previous location ---
+2026-05-03T13:34:25.0647057+00:00 xUnit.net INFORMATION   Finished:    school-test.Tests (ID = 'eb20b969f8085b3a2a463d7713a8c792bfb4fb7b97ee7c5320c95ed6b1786d83')
+2026-05-03T13:34:25.0731230+00:00 xUnit.net INFORMATION === TEST EXECUTION SUMMARY ===
+2026-05-03T13:34:25.0823042+00:00 xUnit.net INFORMATION    school-test.Tests  Total: 1, Errors: 0, Failed: 1, Skipped: 0, Not Run: 0, Time: 0,551s

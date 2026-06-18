@@ -1,0 +1,18 @@
+2026-05-03T17:05:00.3363778+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 1.9.1+cb5afc3bb9bb01ebd75b57f89e8358b914ee2a49
+2026-05-03T17:05:00.3509206+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-05-03T17:05:00.3523346+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-05-03T17:05:00.3523450+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 17:05:00.273
+2026-05-03T17:05:00.3524858+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 27504
+2026-05-03T17:05:00.3525425+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 10.0.5
+2026-05-03T17:05:00.3525728+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.5\System.Private.CoreLib.dll
+2026-05-03T17:05:00.3525952+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-05-03T17:05:00.3527636+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: C:\Users\artre\source\repos\school-test\school-test.Tests\bin\Debug\net10.0\school-test.Tests.dll
+2026-05-03T17:05:00.3530876+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory C:\Users\artre\source\repos\school-test\school-test.Tests\bin\Debug\net10.0\Log --results-directory C:\Users\artre\source\repos\school-test\TestResults --client-port 55611'
+2026-05-03T17:05:00.3578171+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-05-03T17:05:00.4043665+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-05-03T17:05:00.4375838+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable: 
+2026-05-03T17:05:00.9451994+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: '30ea7c6e-dd24-4152-a360-1387158cd41d' Version: '3.2.2' DisplayName: 'xUnit.net v3 Microsoft.Testing.Platform test framework' Description: 'xUnit.net v3 Microsoft.Testing.Platform test framework'
+2026-05-03T17:05:00.9720138+00:00 xUnit.net INFORMATION xUnit.net v3 In-Process Runner v3.2.2+728c1dce01 (64-bit .NET 10.0.5)
+2026-05-03T17:05:01.1729440+00:00 xUnit.net INFORMATION   Discovering: school-test.Tests
+2026-05-03T17:05:01.2771830+00:00 xUnit.net INFORMATION   Discovered:  school-test.Tests
+2026-05-03T17:05:01.3510093+00:00 xUnit.net INFORMATION   Starting:    school-test.Tests

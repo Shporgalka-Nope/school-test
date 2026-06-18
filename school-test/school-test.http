@@ -1,0 +1,43 @@
+@school_test_HostAddress = https://localhost:7059
+
+POST {{school_test_HostAddress}}/Authentication/LoginWithPassword/
+Content-Type: application/json
+{
+  "email": "shporgalkanope@gmail.com",
+  "password": "Admin_1"
+}
+###
+
+GET {{school_test_HostAddress}}/User/GetAvailableDisciplines
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzN2I2YmI3Ni0yMjAyLTQ3YzktOTI1Mi0wOGRlYjNlYTExYjUiLCJlbWFpbCI6InNocG9yZ2Fsa2Fub3BlQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImFkbWluIiwiZXhwIjoxNzc5MDA1NTg3LCJpc3MiOiJPbmx5VGVzdFNlcnZlciIsImF1ZCI6Ik9ubHlUZXN0Q2xpZW50In0.jhd8s2imBV-8BHGj7plnIdeRSMCZ_w-oa57FSTSxltc
+###
+
+GET {{school_test_HostAddress}}/User/GetOwnedTests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzN2I2YmI3Ni0yMjAyLTQ3YzktOTI1Mi0wOGRlYjNlYTExYjUiLCJlbWFpbCI6InNocG9yZ2Fsa2Fub3BlQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImFkbWluIiwiZXhwIjoxNzc5MDA2MzE1LCJpc3MiOiJPbmx5VGVzdFNlcnZlciIsImF1ZCI6Ik9ubHlUZXN0Q2xpZW50In0.FLDhmGFoEECuJX5FJDJFj67pxsUC04nX9-vGkXXjc3M
+###
+
+POST {{school_test_HostAddress}}/Test/Create
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzN2I2YmI3Ni0yMjAyLTQ3YzktOTI1Mi0wOGRlYjNlYTExYjUiLCJlbWFpbCI6InNocG9yZ2Fsa2Fub3BlQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImFkbWluIiwiZXhwIjoxNzc5MTY1NDY2LCJpc3MiOiJPbmx5VGVzdFNlcnZlciIsImF1ZCI6Ik9ubHlUZXN0Q2xpZW50In0.H8y2eiikMiwuH2Y81KrL9lpWbOAQvhuwFLN7YE9qMVs
+Content-Type: application/json
+{
+    "title": "SomeTest2"
+}
+###
+
+Delete {{school_test_HostAddress}}/Test/Delete
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzN2I2YmI3Ni0yMjAyLTQ3YzktOTI1Mi0wOGRlYjNlYTExYjUiLCJlbWFpbCI6InNocG9yZ2Fsa2Fub3BlQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImFkbWluIiwiZXhwIjoxNzc5Mjg2MjAzLCJpc3MiOiJPbmx5VGVzdFNlcnZlciIsImF1ZCI6Ik9ubHlUZXN0Q2xpZW50In0.AcYa_AGqFdMqKp4oNlYQgefDXqdB-_y6WTMxMwHhIKw
+Content-Type: application/json
+{
+    "testId": "BF24D61D-2CD6-4DC4-B491-0FEDA586EB2F"
+}
+###
+
+POST {{school_test_HostAddress}}/Question/Create
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzN2I2YmI3Ni0yMjAyLTQ3YzktOTI1Mi0wOGRlYjNlYTExYjUiLCJlbWFpbCI6InNocG9yZ2Fsa2Fub3BlQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImFkbWluIiwiZXhwIjoxNzc5MTY1NDY2LCJpc3MiOiJPbmx5VGVzdFNlcnZlciIsImF1ZCI6Ik9ubHlUZXN0Q2xpZW50In0.H8y2eiikMiwuH2Y81KrL9lpWbOAQvhuwFLN7YE9qMVs
+Content-Type: application/json
+{
+    "title": "SomeQurstion1",
+    "type": "someType1",
+    "testId": "77EF87FC-8FEA-48C7-BC0D-533AFFF8B4A5"
+}
+###
